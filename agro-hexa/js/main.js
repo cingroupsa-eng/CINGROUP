@@ -31,7 +31,7 @@ const CASES = [
     title: "Estancia San Rafael",
     meta: "Itapúa · Soja / Trigo · 2.300 ha",
     tag: "Soja",
-    img: IMG("1530836369250-ef72a3f5cda8"),
+    img: IMG("1563514227147-6d2ff665a6a0"),
     kpi: ["+24%", "rinde en soja"],
     challenge: "Rindes muy dispares entre lotes vecinos y aplicaciones de fertilizante uniformes en todo el campo, sin información de suelo actualizada.",
     solution: "Muestreo por ambientes, mapas de fertilidad y prescripciones de dosis variable cargadas directamente en la sembradora. Monitoreo NDVI semanal con alertas.",
@@ -57,7 +57,7 @@ const CASES = [
     title: "Ganadera Campo Norte",
     meta: "Chaco · Pasturas / Ganadería · 12.000 ha",
     tag: "Ganadería",
-    img: IMG("1516253593875-bd7ba052fbc5"),
+    img: IMG("1500595046743-cd271d694d30"),
     kpi: ["+38%", "carga animal"],
     challenge: "Pasturas degradadas, sin datos de biomasa disponible y rotaciones de potreros decididas a ojo durante la seca.",
     solution: "Estimación satelital de biomasa por potrero, plan de pastoreo rotativo y recomendación de resiembra en los sectores más degradados.",
@@ -449,10 +449,10 @@ function initCaseModal() {
 
 function initVideoModal() {
   const slides = [
-    { img: IMG("1589923188900-85dae523342b", 1600), k: "01 · Satélite", t: "Leemos cada lote desde el espacio" },
-    { img: IMG("1574943320219-553eb213f72d", 1600), k: "02 · Suelo", t: "Medimos lo que no se ve" },
-    { img: IMG("1625246333195-78d9c38ad449", 1600), k: "03 · Aplicación", t: "Dosis justa, en el lugar justo" },
-    { img: IMG("1605000797499-95a51c5269ae", 1600), k: "04 · Cosecha", t: "Cada tonelada, a su mejor precio" }
+    { img: IMG("1535379453347-1ffd615e2e08", 1600), k: "01 · Satélite", t: "Leemos cada lote desde el espacio" },
+    { img: IMG("1557234195-bd9f290f0e4d", 1600), k: "02 · Suelo", t: "Medimos lo que no se ve" },
+    { img: IMG("1628352081506-83c43123ed6d", 1600), k: "03 · Aplicación", t: "Dosis justa, en el lugar justo" },
+    { img: IMG("1594771804886-a933bb2d609b", 1600), k: "04 · Cosecha", t: "Cada tonelada, a su mejor precio" }
   ];
   $("#playBtn").addEventListener("click", () => {
     if (CONFIG.VIDEO_EMBED_URL) {
