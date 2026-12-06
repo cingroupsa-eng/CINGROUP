@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Pencil, Plus, Search } from "lucide-react";
+import { FileSpreadsheet, ImageOff, Pencil, Plus, Search } from "lucide-react";
 import { getAdminContext } from "@/lib/auth";
 import { PageHeader } from "@/components/admin/AdminShell";
 import { FeaturedToggle, PublishToggle } from "@/components/admin/ProductRowActions";
@@ -33,7 +33,9 @@ export default async function ProductsAdminPage({ searchParams }: { searchParams
     query,
     ctx.supabase.from("categories").select("id,name").order("display_order"),
   ]);
-  const products = (data ?? []).map(normalizeProduct);
+  const all = (data ?? []).map(normalizeProduct);
+  // «Sin fotos»: se filtra aquí porque depende de la relación con product_images.
+  const products = estado === "sin-fotos" ? all.filter((p) => p.images.length === 0) : all;
   const categories = (cats ?? []) as Pick<Category, "id" | "name">[];
 
   const tabs = [
@@ -42,6 +44,7 @@ export default async function ProductsAdminPage({ searchParams }: { searchParams
     { id: "ocultos", label: "Ocultos" },
     { id: "destacados", label: "Destacados" },
     { id: "ofertas", label: "En oferta" },
+    { id: "sin-fotos", label: "Sin fotos" },
   ];
   const href = (patch: Record<string, string>) => {
     const p = new URLSearchParams({ ...(q && { q }), ...(estado !== "todos" && { estado }), ...(categoria && { categoria }), ...patch });
@@ -55,9 +58,14 @@ export default async function ProductsAdminPage({ searchParams }: { searchParams
         title="Productos"
         description="Cargá, editá y publicá las prendas de tu tienda."
         actions={
-          <Link href="/admin/productos/nuevo" className={buttonStyles("primary", "md")}>
-            <Plus className="size-4" /> Nueva prenda
-          </Link>
+          <>
+            <Link href="/admin/productos/importar" className={buttonStyles("outline", "md")}>
+              <FileSpreadsheet className="size-4" /> Importar desde Excel
+            </Link>
+            <Link href="/admin/productos/nuevo" className={buttonStyles("primary", "md")}>
+              <Plus className="size-4" /> Nueva prenda
+            </Link>
+          </>
         }
       />
 
@@ -127,7 +135,10 @@ export default async function ProductsAdminPage({ searchParams }: { searchParams
                   {p.images[0] ? (
                     <Image src={p.images[0].url} alt={p.name} fill sizes="80px" className="object-cover" />
                   ) : (
-                    <span className="grid h-full place-items-center font-serif text-2xl italic text-maleja-pastel">M</span>
+                    <span className="grid h-full place-content-center justify-items-center gap-1 px-1 text-center text-[10px] font-medium leading-tight text-maleja-deep">
+                      <ImageOff aria-hidden className="size-4" />
+                      Agregar fotos
+                    </span>
                   )}
                 </Link>
                 <div className="min-w-0 flex-1">

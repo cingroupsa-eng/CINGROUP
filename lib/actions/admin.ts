@@ -14,7 +14,7 @@ import {
   type ProductFormInput,
   type SettingsFormInput,
 } from "@/lib/validations";
-import { slugify } from "@/lib/utils";
+import { uniqueSlugFor } from "@/lib/server/slug";
 import type { OrderStatus } from "@/lib/types";
 
 type Result<T = undefined> = { ok: true; data?: T; message?: string } | { ok: false; error: string; fieldErrors?: Record<string, string[] | undefined> };
@@ -40,16 +40,7 @@ async function uniqueSlug(
   excludeId?: string
 ): Promise<string> {
   const { supabase } = await requireAdmin();
-  const root = slugify(base) || "item";
-  let candidate = root;
-  for (let i = 2; i < 200; i++) {
-    let q = supabase.from(table).select("id").eq("slug", candidate);
-    if (excludeId) q = q.neq("id", excludeId);
-    const { data } = await q.maybeSingle();
-    if (!data) return candidate;
-    candidate = `${root}-${i}`;
-  }
-  return `${root}-${Date.now()}`;
+  return uniqueSlugFor(supabase, table, base, excludeId);
 }
 
 function storagePathFromUrl(url: string): { bucket: string; path: string } | null {

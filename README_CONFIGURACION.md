@@ -121,6 +121,17 @@ Ingresá a `https://TU-DOMINIO/admin` con el usuario del paso 4.
 
 Mientras no haya prendas publicadas, la tienda muestra la sección elegante *"Próximamente nuevas colecciones"* con acceso a WhatsApp y redes. No se muestran productos de ejemplo.
 
+### Carga masiva desde Excel
+
+Para muchas prendas: **Productos → Importar desde Excel**.
+
+1. Descargá la **planilla modelo**. Tiene listas desplegables y una hoja de *Instrucciones* con ejemplos.
+2. Completá **una fila por cada color** de cada prenda. Si una prenda tiene varios colores, repetí el mismo nombre en cada fila.
+3. En **Tallas y stock** escribí `talla:cantidad` separadas por coma: `S:2, M:3, L:1` · calzados: `36:1, 37:2` · talla única: `Único:5`.
+4. Subí el archivo (`.xlsx` o `.csv`). Vas a ver una **vista previa** con los errores marcados por número de fila; las prendas con errores no se importan hasta que las corrijas.
+5. Si una prenda ya existe con el mismo nombre, elegís **omitirla** o **actualizar precio y stock** (conserva fotos y descripción).
+6. Al terminar, tocá **Agregar fotos a las prendas nuevas**: abre la lista filtrada por *Sin fotos*. Agregá las fotos y activá *Publicada* en cada una.
+
 ## 9. Flujo de un pedido
 
 1. La clienta elige color, talla y cantidad, y completa nombre, teléfono, método de pago y observaciones.
