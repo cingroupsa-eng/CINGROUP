@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agro Hexa — Cultivando o futuro, colhendo o presente</title>
+  <meta name="description" content="Agro Hexa: agricultura de precisão, manejo de solo, gestão de safra e comercialização para produtores e empresas do agronegócio.">
+  <meta name="theme-color" content="#0D0F0E">
+  <meta property="og:title" content="Agro Hexa — Inteligência agrícola para cada safra">
+  <meta property="og:description" content="Dados de campo, eficiência em insumos e decisões na hora certa.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-loading">
+
+  <!-- Símbolo del logo reutilizable -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="hexa-mark" viewBox="0 0 64 64">
+      <path d="M32 2 58 17v30L32 62 6 47V17Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M32 50V29" stroke="var(--mark-dark, #14532D)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M32 34c-1-9 4-16 14-18 1 10-4 17-14 18Z" fill="currentColor"/>
+      <path d="M32 40c0-8-5-13-13-14-1 8 4 14 13 14Z" fill="var(--mark-dark, #14532D)"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <!-- 1. PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__mark"><use href="#hexa-mark"/></svg>
+      <p class="preloader__brand">AGRO <span>HEXA</span></p>
+      <div class="preloader__bar"><span id="preloaderBar"></span></div>
+      <p class="preloader__count"><span id="preloaderCount">0</span>%</p>
+    </div>
+  </div>
+
+  <!-- 2. NAVBAR -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__logo" aria-label="Agro Hexa — início">
+      <svg class="nav__mark"><use href="#hexa-mark"/></svg>
+      <span>AGRO <b>HEXA</b></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#soluciones">Soluções</a>
+      <a href="#casos">Cases</a>
+      <a href="#planes">Planos</a>
+      <a href="#contacto">Contato</a>
+      <a href="#contacto" class="btn btn--lime nav__cta-mobile">Solicitar diagnóstico</a>
+    </nav>
+    <a href="#contacto" class="btn btn--lime nav__cta">Solicitar diagnóstico</a>
+    <button class="nav__burger" id="navBurger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- 3. HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero__topbar">
+        <span><i class="dot"></i>+480.000 ha otimizados</span>
+        <span class="hide-sm">Cobertura regional · Paraguai e Cone Sul</span>
+        <span class="hide-md">“Cada colheita é uma história de sucesso”</span>
+      </div>
+
+      <div class="hero__media">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=80"
+             alt="Lavoura ao entardecer" fetchpriority="high"
+             onerror="this.onerror=null;this.src='img/fallback.svg'">
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+          <p class="eyebrow eyebrow--light reveal">Inteligência agrícola · Safra 2026/27</p>
+          <h1 class="hero__title reveal">Cultivando o futuro,<br><em>colhendo o presente.</em></h1>
+          <p class="hero__lead reveal">Dados de campo, monitoramento por satélite e planejamento operacional para que cada hectare renda o que vale. Decisões na hora certa, não depois.</p>
+          <div class="hero__actions reveal">
+            <a href="#contacto" class="btn btn--lime btn--lg">Solicitar diagnóstico <span aria-hidden="true">→</span></a>
+            <a href="#" class="btn btn--glass btn--lg js-wa-quick">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+              Falar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__badge reveal" aria-hidden="true">
+          <span class="hero__badge-num">+32%</span>
+          <span class="hero__badge-txt">produtividade média<br>em clientes ativos</span>
+        </div>
+      </div>
+
+      <div class="hero__display" aria-hidden="true">
+        <span class="fit-text">AGRO HEXA</span>
+      </div>
+    </section>
+
+    <!-- 4. MANIFIESTO + CONTADORES -->
+    <section class="manifesto section" id="manifiesto">
+      <div class="container">
+        <p class="eyebrow">Manifesto</p>
+        <h2 class="manifesto__text js-words">
+          Acreditamos que o campo não precisa de mais suposições, e sim de <mark>dados que viram decisões.</mark> Medimos o solo, lemos a lavoura pelo satélite e ajustamos cada insumo para que a sua safra renda mais com menos.
+        </h2>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <p class="stat__num"><span class="js-count" data-to="1200" data-suffix="+">0</span></p>
+            <p class="stat__label">Produtores e talhões atendidos</p>
+            <div class="stat__bar"><span style="--w:86%"></span></div>
+          </div>
+          <div class="stat reveal">
+            <p class="stat__num"><span class="js-count" data-to="32" data-prefix="+" data-suffix="%">0</span></p>
+            <p class="stat__label">Ganho médio de produtividade</p>
+            <div class="stat__bar"><span style="--w:64%"></span></div>
+          </div>
+          <div class="stat reveal">
+            <p class="stat__num"><span class="js-count" data-to="18" data-prefix="−" data-suffix="%">0</span></p>
+            <p class="stat__label">Redução no uso de insumos</p>
+            <div class="stat__bar"><span style="--w:42%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MARQUESINA -->
+    <div class="marquee" aria-label="Culturas e linhas de trabalho">
+      <div class="marquee__track">
+        <ul class="marquee__list">
+          <li>Soja</li><li>Milho</li><li>Trigo</li><li>Algodão</li><li>Cana-de-açúcar</li><li>Pecuária / Pastagens</li><li>Girassol</li><li>Arroz</li><li>Chia</li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li>Soja</li><li>Milho</li><li>Trigo</li><li>Algodão</li><li>Cana-de-açúcar</li><li>Pecuária / Pastagens</li><li>Girassol</li><li>Arroz</li><li>Chia</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6. CASOS -->
+    <section class="cases section" id="casos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cases de referência</p>
+            <h2 class="h-display">Resultados que<br>se medem no campo</h2>
+          </div>
+          <p class="section-head__aside">Cada propriedade é diferente. Estes são alguns dos desafios que resolvemos junto com produtores da região.</p>
+        </div>
+
+        <div class="cases__grid" id="casesGrid"><!-- Se completa desde js/main.js (CASES) --></div>
+      </div>
+    </section>
+
+    <!-- 7. BLOQUE OSCURO -->
+    <section class="dark section" id="vision">
+      <div class="container dark__grid">
+        <div class="dark__media reveal">
+          <img src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&w=1400&q=80"
+               alt="Técnico aplicando tratamento na lavoura" loading="lazy"
+               onerror="this.onerror=null;this.src='img/fallback.svg'">
+          <span class="dark__tag">Case em destaque · Alto Paraná</span>
+        </div>
+        <div class="dark__body">
+          <p class="eyebrow eyebrow--lime">Visão integrada</p>
+          <h2 class="h-display h-display--light reveal">De 3 lotes a<br>uma só estratégia</h2>
+          <p class="dark__lead reveal">Um grupo produtor de 6.400 ha manejava cada lote com critérios diferentes. Unificamos mapas de produtividade, amostragem de solo e imagens de satélite em um único painel, com prescrições de plantio e adubação variável prontas para as máquinas.</p>
+
+          <div class="kpis">
+            <div class="kpi reveal"><b><span class="js-count" data-to="27" data-prefix="+" data-suffix="%">0</span></b><span>Produtividade na soja</span></div>
+            <div class="kpi reveal"><b><span class="js-count" data-to="21" data-prefix="−" data-suffix="%">0</span></b><span>Fertilizante aplicado</span></div>
+            <div class="kpi reveal"><b><span class="js-count" data-to="9" data-suffix=" dias">0</span></b><span>Antes na janela de plantio</span></div>
+          </div>
+
+          <blockquote class="dark__quote reveal">
+            “Pela primeira vez sabemos exatamente onde investir e onde não. A Agro Hexa nos deu um mapa claro da nossa própria fazenda.”
+            <cite>— Gerente agrícola, grupo produtor (Alto Paraná)</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SOLUCIONES -->
+    <section class="solutions section" id="soluciones">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Soluções</p>
+            <h2 class="h-display">Tudo o que a sua<br>fazenda precisa</h2>
+          </div>
+          <p class="section-head__aside">Quatro frentes de trabalho integradas. Contrate uma ou o ciclo completo: plantio, manejo, colheita e venda.</p>
+        </div>
+
+        <div class="solutions__grid">
+          <div class="solutions__visual" aria-hidden="true">
+            <img class="sol-img is-active" data-sol="0" src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/fallback.svg'">
+            <img class="sol-img" data-sol="1" src="https://images.unsplash.com/photo-1557234195-bd9f290f0e4d?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/fallback.svg'">
+            <img class="sol-img" data-sol="2" src="https://images.unsplash.com/photo-1563201515-adbe35c669c5?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/fallback.svg'">
+            <img class="sol-img" data-sol="3" src="https://images.unsplash.com/photo-1530267981375-f0de937f5f13?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/fallback.svg'">
+            <span class="solutions__visual-num" id="solNum">01</span>
+          </div>
+
+          <ol class="sol-list">
+            <li class="sol is-active" data-sol="0">
+              <button class="sol__head" aria-expanded="true">
+                <span class="sol__num">01</span>
+                <span class="sol__title">Agricultura de precisão e monitoramento</span>
+                <span class="sol__icon" aria-hidden="true"></span>
+              </button>
+              <div class="sol__body"><div>
+                <p>Monitoramento por satélite (NDVI/NDRE) a cada 3–5 dias, vistorias de campo georreferenciadas e alertas precoces de estresse hídrico, plantas daninhas e pragas. Tudo em um painel simples, acessível pelo celular.</p>
+                <ul class="sol__metrics"><li><b>3–5 dias</b> frequência de imagem</li><li><b>48 h</b> resposta a alertas</li></ul>
+              </div></div>
+            </li>
+            <li class="sol" data-sol="1">
+              <button class="sol__head" aria-expanded="false">
+                <span class="sol__num">02</span>
+                <span class="sol__title">Manejo de solo e taxa variável</span>
+                <span class="sol__icon" aria-hidden="true"></span>
+              </button>
+              <div class="sol__body"><div>
+                <p>Amostragem de solo por ambientes, mapas de fertilidade e prescrições de plantio e adubação em taxa variável compatíveis com os monitores das suas máquinas (formatos ISOXML / Shapefile).</p>
+                <ul class="sol__metrics"><li><b>−18%</b> insumos em média</li><li><b>1 ha</b> resolução de ambientes</li></ul>
+              </div></div>
+            </li>
+            <li class="sol" data-sol="2">
+              <button class="sol__head" aria-expanded="false">
+                <span class="sol__num">03</span>
+                <span class="sol__title">Gestão de safra e planejamento</span>
+                <span class="sol__icon" aria-hidden="true"></span>
+              </button>
+              <div class="sol__body"><div>
+                <p>Planejamento de rotação, calendário de operações, controle de estoque de insumos e custos por lote. Você sabe em tempo real quanto custa produzir cada tonelada e onde está a margem.</p>
+                <ul class="sol__metrics"><li><b>100%</b> rastreabilidade por lote</li><li><b>Semanal</b> relatório operacional</li></ul>
+              </div></div>
+            </li>
+            <li class="sol" data-sol="3">
+              <button class="sol__head" aria-expanded="false">
+                <span class="sol__num">04</span>
+                <span class="sol__title">Colheita, logística e comercialização</span>
+                <span class="sol__icon" aria-hidden="true"></span>
+              </button>
+              <div class="sol__body"><div>
+                <p>Mapas de produtividade, coordenação de colheita e fretes, controle de perdas e acompanhamento comercial para vender no melhor momento com informação de mercado.</p>
+                <ul class="sol__metrics"><li><b>−35%</b> perdas na colheita</li><li><b>+US$ 14/t</b> melhora média na venda</li></ul>
+              </div></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. VIDEO / CAMPO + EQUIPO -->
+    <section class="video-banner" id="campo">
+      <img src="https://images.unsplash.com/photo-1535379453347-1ffd615e2e08?auto=format&fit=crop&w=2000&q=80"
+           alt="Vista aérea de máquinas trabalhando na lavoura" loading="lazy"
+           onerror="this.onerror=null;this.src='img/fallback.svg'">
+      <div class="video-banner__overlay"></div>
+      <div class="video-banner__content">
+        <button class="play" id="playBtn" aria-label="Ver tour pelo campo">
+          <span class="play__ring"></span>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <p class="video-banner__label">Ver tour pelo campo</p>
+        <h2 class="h-display h-display--light video-banner__title">Do satélite<br>ao sulco</h2>
+      </div>
+    </section>
+
+    <section class="team section" id="equipo">
+      <div class="container team__grid">
+        <div>
+          <p class="eyebrow">Equipe e suporte</p>
+          <h2 class="h-display">Agrônomos no seu talhão,<br>não só na tela</h2>
+          <p class="team__lead">Uma equipe de engenheiros agrônomos, analistas de dados e técnicos de campo que conhecem a região. Cada cliente tem um responsável técnico dedicado e visitas programadas durante toda a safra.</p>
+          <a href="#contacto" class="btn btn--dark">Conhecer a equipe <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="team__stats">
+          <div class="tstat reveal"><b><span class="js-count" data-to="24">0</span></b><span>Engenheiros agrônomos e técnicos</span></div>
+          <div class="tstat reveal"><b><span class="js-count" data-to="12" data-suffix=" anos">0</span></b><span>De experiência no campo</span></div>
+          <div class="tstat reveal"><b><span class="js-count" data-to="5">0</span></b><span>Departamentos com presença</span></div>
+          <div class="tstat tstat--lime reveal"><b><span class="js-count" data-to="98" data-suffix="%">0</span></b><span>Clientes que renovam na safra seguinte</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PLANES -->
+    <section class="plans section" id="planes">
+      <div class="container">
+        <div class="plans__head">
+          <p class="eyebrow">Planos</p>
+          <h2 class="h-display">Escolha o tamanho<br>da sua operação</h2>
+          <div class="toggle" role="group" aria-label="Período de cobrança">
+            <button class="toggle__opt is-active" data-period="zafra" aria-pressed="true">Por safra</button>
+            <button class="toggle__opt" data-period="anual" aria-pressed="false">Anual <span class="toggle__save">−20%</span></button>
+            <span class="toggle__pill" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="plans__grid" id="plansGrid"><!-- Se completa desde js/main.js (PLANS) --></div>
+        <p class="plans__note">Preços de referência em dólares, sem impostos. Planos sob medida para cooperativas e operações mistas de lavoura e pecuária.</p>
+      </div>
+    </section>
+
+    <!-- 11. TESTIMONIOS -->
+    <section class="testimonials section" id="testimonios">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Depoimentos</p>
+            <h2 class="h-display">O que dizem<br>os produtores</h2>
+          </div>
+        </div>
+        <div class="testimonials__grid" id="testimonialsGrid"><!-- js/main.js (TESTIMONIALS) --></div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ -->
+    <section class="faq section" id="faq">
+      <div class="container faq__grid">
+        <div>
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 class="h-display">Antes de<br>começar</h2>
+          <p class="faq__aside">Não encontrou sua resposta? <a href="#contacto">Fale com a gente</a> e um agrônomo responde no mesmo dia.</p>
+        </div>
+        <div class="faq__list" id="faqList"><!-- js/main.js (FAQ) --></div>
+      </div>
+    </section>
+
+    <!-- 13. CIERRE + FORMULARIO -->
+    <section class="contact section" id="contacto">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow eyebrow--lime">Contato</p>
+          <h2 class="h-display h-display--light">Pronto para<br>a próxima<br><em>safra?</em></h2>
+          <p>Conte sobre a sua operação e enviamos um diagnóstico inicial sem custo. Ao enviar o formulário, o WhatsApp abre com a mensagem pronta.</p>
+          <ul class="contact__list">
+            <li><span>WhatsApp</span><a href="#" class="js-wa-quick js-wa-label">+595 981 000 000</a></li>
+            <li><span>Email</span><a href="mailto:hola@agrohexa.com">hola@agrohexa.com</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/agro.hexa/" target="_blank" rel="noopener">@agro.hexa</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>Nome e sobrenome *</span>
+              <input type="text" name="nombre" autocomplete="name" required placeholder="Ex. Carlos Andrade">
+            </label>
+            <label class="field">
+              <span>Fazenda / empresa *</span>
+              <input type="text" name="empresa" autocomplete="organization" required placeholder="Ex. Fazenda Santa Rita">
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>Hectares ou operação *</span>
+              <select name="operacion" required>
+                <option value="">Selecione uma opção</option>
+                <option>Menos de 300 ha</option>
+                <option>300 a 2.000 ha</option>
+                <option>2.000 a 10.000 ha</option>
+                <option>Mais de 10.000 ha</option>
+                <option>Pecuária / mista</option>
+                <option>Cooperativa / armazenagem</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Plano de interesse</span>
+              <select name="plan" id="planSelect">
+                <option value="">Ainda não sei</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Mensagem</span>
+            <textarea name="mensaje" rows="4" placeholder="Culturas, região, o que você quer melhorar nesta safra…"></textarea>
+          </label>
+          <p class="form__error" id="formError" role="alert" hidden></p>
+          <button type="submit" class="btn btn--lime btn--lg btn--block">Enviar pelo WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="form__hint">Seus dados são usados apenas para responder à sua consulta.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <a href="#inicio" class="nav__logo nav__logo--light" aria-label="Agro Hexa">
+          <svg class="nav__mark"><use href="#hexa-mark"/></svg>
+          <span>AGRO <b>HEXA</b></span>
+        </a>
+        <p>Cultivando o futuro, colhendo o presente.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Navegação</h3>
+        <a href="#soluciones">Soluções</a><a href="#casos">Cases</a><a href="#planes">Planos</a><a href="#faq">Perguntas</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contato</h3>
+        <a href="#" class="js-wa-quick js-wa-label">+595 981 000 000</a>
+        <a href="mailto:hola@agrohexa.com">hola@agrohexa.com</a>
+        <a href="https://www.agrohexa.com">www.agrohexa.com</a>
+      </div>
+      <div class="footer__col">
+        <h3>Redes</h3>
+        <a href="https://www.instagram.com/agro.hexa/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="footer__display" aria-hidden="true"><span class="fit-text">AGRO HEXA</span></div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Agro Hexa. Todos os direitos reservados.</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- MODAL GENÉRICO -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="document">
+      <button class="modal__close" data-close aria-label="Fechar">×</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <a href="#" class="wa-float js-wa-quick" aria-label="Escrever pelo WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+  </a>
+
+  <script src="js/main-pt.js"></script>
+</body>
+</html>
