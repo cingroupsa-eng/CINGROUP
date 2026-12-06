@@ -561,7 +561,11 @@ body.is-ready .hero__display .fit-text { transform: none; }
   .kpi { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .kpi > span { margin: 0; text-align: right; }
   .team__stats { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .tstat { padding: 20px; min-height: 150px; }
+  .tstat { padding: 18px 16px; min-height: 140px; gap: 10px; }
+  .tstat b { font-size: clamp(30px, 9vw, 40px); white-space: nowrap; }
+  .tstat > span { font-size: 13px; line-height: 1.4; }
+  .hero__badge { top: 14px; right: 14px; max-width: calc(100% - 28px); }
+  .hero__badge-txt { font-size: 11px; }
   .mcase__kpis { grid-template-columns: 1fr; }
   .form__row { grid-template-columns: 1fr; }
   .sol__head { gap: 14px; padding: 22px 0; }
