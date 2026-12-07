@@ -24,9 +24,9 @@
     "read-excel-file": "^9.3.24",
     "server-only": "^0.0.1",
     "tailwind-merge": "^2.6.2",
-    "zod": "^3.25.76"
-  },
-  "devDependencies": {
+    "zod":"3.25.76,"
+    "next-intl":"^3.25.76"
+  "devDependencies": 
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
