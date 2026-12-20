@@ -6,6 +6,9 @@ import Experience, { rig, flyTo } from './three/Experience'
 import Intro from './components/Intro'
 import RoomHUD from './components/RoomHUD'
 import TopBar from './components/TopBar'
+import Wishlist from './components/Wishlist'
+import Gallery from './components/Gallery'
+import Finale from './components/Finale'
 import { scene } from './lib/store'
 import { sound } from './lib/audio'
 import { ENTRY } from './data/room'
@@ -27,6 +30,22 @@ export default function App() {
     const io = new IntersectionObserver(([e]) => setRoomInView(e.isIntersecting), { threshold: 0.02 })
     io.observe(roomRef.current)
     return () => io.disconnect()
+  }, [])
+
+  // `?entrar` skips the entrance (handy for sharing straight to the room); also exposes a hook for scripts/capture-gallery.cjs.
+  useEffect(() => {
+    window.__nacho = { scene, rig, flyTo }
+    if (!new URLSearchParams(location.search).has('entrar')) return
+    let raf
+    const skip = () => {
+      if (!rig.ready) return (raf = requestAnimationFrame(skip))
+      Object.assign(scene, { lights: 1, door: 1, corridor: 0 })
+      gsap.set('.intro', { autoAlpha: 0 })
+      setPhase('explore')
+      flyTo('gamer', 0.01)
+    }
+    skip()
+    return () => cancelAnimationFrame(raf)
   }, [])
 
   // Lock page scroll until the visitor is inside the room.
@@ -115,6 +134,14 @@ export default function App() {
         </div>
         {phase === 'explore' && <RoomHUD view={view} onFocus={focus} />}
       </section>
+
+      {phase === 'explore' && (
+        <main>
+          <Wishlist />
+          <Gallery />
+          <Finale onRestart={replay} />
+        </main>
+      )}
     </div>
   )
 }

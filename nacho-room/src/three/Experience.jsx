@@ -23,6 +23,17 @@ export function flyTo(key, duration = 1.8) {
   return tl
 }
 
+/** Wider lens on portrait screens so phones still see the whole setup. */
+function ResponsiveFov() {
+  const camera = useThree((s) => s.camera)
+  const aspect = useThree((s) => s.size.width / s.size.height)
+  useEffect(() => {
+    camera.fov = aspect < 0.8 ? 72 : aspect < 1.2 ? 62 : 52
+    camera.updateProjectionMatrix()
+  }, [aspect, camera])
+  return null
+}
+
 function RigBinder({ controlsRef }) {
   const camera = useThree((s) => s.camera)
   useEffect(() => {
@@ -88,6 +99,7 @@ export default function Experience({ phase, active, onFocus }) {
         zoomSpeed={0.7}
       />
       <RigBinder controlsRef={controlsRef} />
+      <ResponsiveFov />
       {fx && (
         <EffectComposer multisampling={0} disableNormalPass>
           <Bloom mipmapBlur intensity={0.85} luminanceThreshold={0.85} luminanceSmoothing={0.2} />

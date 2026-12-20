@@ -41,5 +41,12 @@ One bold moment = the door entrance. Everything else stays quiet.
 
 ## Stages
 - [x] Stage 1 — Entrance + 3D room (+ HUD zones, hotspots, light modes, sound).
-- [ ] Stage 2 — Wishlist (5 categories, featured linked products) + inspiration gallery.
-- [ ] Stage 3 — Finale screen, return-to-start, responsive/perf pass, deploy.
+- [x] Stage 2 — Wishlist (`src/components/Wishlist.jsx`, GSAP Flip filter, featured "Los que ya elegí" row) + inspiration gallery.
+- [x] Stage 3 — Finale (ScrollTrigger reveal, `--lit` glow on NACHO), "Volver al inicio" replays the entrance, mobile pass (portrait FOV 72°, HUD overflow), deploy.
+
+## Notes for later work
+- Gallery images = real renders of the 3D room: `npm run build && npx vite preview --port 4173` then `node scripts/capture-gallery.cjs` (needs playwright + sharp). Re-run after changing the room.
+- `?entrar` in the URL skips the entrance and lands inside the room.
+- Product cards without photo show line illustrations (`ProductArt.jsx`); paint items show colour swatches.
+- Sections below the room mount only after entering (keeps first load light). Canvas pauses off-screen.
+- Tested: Chromium desktop 1280×800 and iPhone 13 emulation, full flow, no console errors.
