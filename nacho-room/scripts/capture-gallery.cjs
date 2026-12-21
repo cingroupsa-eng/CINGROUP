@@ -1,40 +1,54 @@
-// Captures the inspiration-gallery images from the live 3D room.
-// Usage: npm run build && npx vite preview --port 4173 & node scripts/capture-gallery.cjs
+// Captures the gallery images and one render per catalogue product from the live 3D room.
+// Usage: npm run build && npx vite preview --port 4173 &  then  node scripts/capture-gallery.cjs [gallery|products]
 const { chromium } = require('playwright')
-const sharp = (() => { try { return require('sharp') } catch { return null } })()
+const sharp = require('sharp')
 const path = require('path')
-const OUT = path.join(__dirname, '..', 'public', 'gallery')
+const fs = require('fs')
+const PUB = path.join(__dirname, '..', 'public')
+const only = process.argv[2]
 
-const SHOTS = [
-  ['setup-rgb', 'rgb', { pos: [0.6, 1.62, -0.35], target: [-0.65, 1.0, -1.8] }],
-  ['overview', 'rgb', { pos: [3.0, 3.6, 3.9], target: [-0.1, 0.7, -0.3] }],
-  ['rest-calm', 'calm', { pos: [0.9, 1.55, -1.2], target: [-1.2, 0.55, 0.9] }],
-  ['desk-blue', 'blue', { pos: [-0.15, 1.35, -0.75], target: [-0.75, 1.0, -1.85] }],
-  ['console', 'rgb', { pos: [-1.05, 1.5, -0.42], target: [-1.62, 1.12, -1.35] }],
-  ['door', 'rgb', { pos: [0.95, 1.6, 3.4], target: [0.6, 1.2, 0] }],
+const GALLERY = [
+  ['setup-rgb', 'premium', [0.05, 1.6, 0.25], [-0.65, 1.0, -1.8]],
+  ['overview', 'premium', [3.0, 3.6, 3.9], [-0.1, 0.7, -0.3]],
+  ['rest-calm', 'noche', [0.95, 1.45, -0.8], [-1.05, 0.62, 1.05]],
+  ['desk-blue', 'gaming', [-0.15, 1.35, -0.75], [-0.75, 1.0, -1.85]],
+  ['console', 'premium', [-0.95, 1.55, -0.15], [-1.55, 0.95, -1.4]],
+  ['door', 'premium', [1.3, 1.75, 1.55], [-0.6, 0.9, -0.9]],
 ]
 
 ;(async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
-  const p = await b.newPage({ viewport: { width: 1280, height: 800 } })
-  await p.goto('http://localhost:4173/?entrar', { waitUntil: 'load' })
-  await p.waitForTimeout(3000)
-  await p.addStyleTag({ content: '.topbar,.hud,.hotspot,.intro{display:none!important}' })
-  for (const [name, mode, v] of SHOTS) {
-    await p.evaluate(([mode, v, name]) => {
-      const { scene, rig } = window.__nacho
-      scene.rgbMode = mode
-      scene.corridor = name === 'door' ? 1 : 0
-      rig.camera.position.set(...v.pos)
-      rig.controls.target.set(...v.target)
-      rig.controls.update()
-    }, [mode, v, name])
-    await p.waitForTimeout(1500)
-    const buf = await p.locator('.room-section').screenshot()
-    const file = path.join(OUT, name + '.webp')
-    if (sharp) await sharp(buf).webp({ quality: 82 }).toFile(file)
-    else require('fs').writeFileSync(file.replace('.webp', '.png'), buf)
-    console.log('saved', name)
+  const shoot = async (w, h, jobs, dir, q) => {
+    const p = await b.newPage({ viewport: { width: w, height: h } })
+    await p.goto('http://localhost:4173/?entrar', { waitUntil: 'load' })
+    await p.waitForTimeout(3500)
+    await p.addStyleTag({ content: '.topbar,.hud,.hotspot,.intro,.bottomnav{display:none!important}' })
+    fs.mkdirSync(path.join(PUB, dir), { recursive: true })
+    for (const [name, mode, pos, target] of jobs) {
+      await p.evaluate(([mode, pos, target]) => {
+        const { scene, rig } = window.__nacho
+        Object.assign(scene, { rgbMode: mode, build: 1, corridor: 0, lights: 1 })
+        rig.camera.position.set(...pos)
+        rig.controls.target.set(...target)
+        rig.controls.update()
+      }, [mode, pos, target])
+      await p.waitForTimeout(1000)
+      await p.locator('.room-section').screenshot() // warm-up: the first capture after a camera jump can come back black
+      await p.waitForTimeout(300)
+      const buf = await p.locator('.room-section').screenshot()
+      await sharp(buf).webp({ quality: q }).toFile(path.join(PUB, dir, name + '.webp'))
+      process.stdout.write('.')
+    }
+    await p.close()
   }
+  if (only !== 'products') await shoot(1280, 800, GALLERY, 'gallery', 82)
+  if (only !== 'gallery') {
+    const p = await b.newPage()
+    await p.goto('http://localhost:4173/?entrar', { waitUntil: 'load' })
+    const products = await p.evaluate(() => window.__nacho.products.filter((x) => x.view).map((x) => [x.id, 'premium', x.view.pos, x.view.target]))
+    await p.close()
+    await shoot(800, 600, products, 'renders', 78)
+  }
+  console.log('\ndone')
   await b.close()
 })()

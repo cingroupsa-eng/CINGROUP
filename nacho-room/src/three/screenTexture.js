@@ -18,7 +18,7 @@ export function makeScreenTexture() {
     g.fillRect(0, 0, 1024, 576)
     // sun
     const sun = g.createRadialGradient(512, 300, 10, 512, 300, 170)
-    sun.addColorStop(0, 'rgba(92,200,255,0.95)')
+    sun.addColorStop(0, 'rgba(92,200,255,0.6)')
     sun.addColorStop(0.5, 'rgba(47,123,255,0.45)')
     sun.addColorStop(1, 'rgba(47,123,255,0)')
     g.fillStyle = sun

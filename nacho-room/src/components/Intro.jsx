@@ -3,10 +3,10 @@ export default function Intro({ onEnter, soundOn, onToggleSound }) {
     <div className="intro" role="dialog" aria-label="Bienvenida">
       <div className="intro-scrim" />
       <div className="intro-copy">
-        <p className="intro-sign">Nacho</p>
+        <p className="intro-sign">Bienvenidos a mi mundo</p>
         <h1 className="intro-title">
-          <span>Bienvenidos</span>
-          <span>a mi mundo</span>
+          <span>My dream</span>
+          <span>gaming room</span>
         </h1>
         <p className="intro-sub">Un espacio, una pasión y una habitación por construir.</p>
         <button className="enter-btn" onClick={onEnter} autoFocus>

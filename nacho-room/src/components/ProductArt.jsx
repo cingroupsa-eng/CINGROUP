@@ -27,6 +27,7 @@ const P = {
   bed: <><path d="M4 38V14M44 38V26M4 26h40M4 32h40" /><rect x="8" y="19" width="12" height="7" rx="2" /></>,
   paint: <><rect x="10" y="16" width="28" height="26" rx="2" /><path d="M10 22h28M14 16q10-12 20 0" /><path d="M20 30h8" /></>,
   slats: <><path d="M8 6v36M15 6v36M22 6v36M29 6v36M36 6v36M43 6v36" /></>,
+  curtain: <><path d="M6 6h36" /><path d="M9 6c2 8-2 14 0 22s-1 10 1 14M15 6c2 8-2 14 0 22s-1 10 1 14" /><path d="M39 6c-2 8 2 14 0 22s1 10-1 14M33 6c-2 8 2 14 0 22s1 10-1 14" /></>,
   gift: <><rect x="7" y="18" width="34" height="24" rx="2" /><path d="M5 12h38v6H5zM24 12v30" /><path d="M24 12c-4-8-12-8-12-3s8 3 12 3c4 0 12 2 12-3s-8-5-12 3" /></>,
 }
 

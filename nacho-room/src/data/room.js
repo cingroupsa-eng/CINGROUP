@@ -13,16 +13,20 @@ export const LAYOUT = {
   placard: { x: hx - 0.3, z0: -hz, z1: -0.05, depth: 0.6, h: 2.45 },
   // L-shaped corner desk — back-left corner (main run along navy back wall)
   desk: { main: { x0: -hx, x1: 0.45, depth: 0.62 }, ret: { z0: -hz + 0.62, z1: -0.95, depth: 0.5 }, top: 0.75 },
-  // Bed — relocated against the left wall, headboard on the front wall
-  bed: { x0: -hx, x1: -hx + 1.05, z0: hz - 2.0, z1: hz },
+  // Bed (1.20 × 1.95 m mattress) — relocated against the left wall, headboard on the front wall.
+  // z1 = face of the upholstered headboard wall panel.
+  bed: { x0: -hx + 0.06, w: 1.26, len: 2.04, z1: hz - 0.09 },
+  // Window with curtains — right wall, between the placard and the front corner (assumed).
+  window: { z0: 0.25, z1: 1.45, y0: 0.9, y1: 2.15 },
 }
 
 // Camera presets for the zone buttons and hotspots.
 export const VIEWS = {
   general: { label: 'Vista general', pos: [3.9, 4.3, 5.2], target: [0, 0.9, 0] },
-  gamer: { label: 'Zona gamer', pos: [0.55, 1.5, 0.55], target: [-0.75, 0.95, -1.7] },
+  gamer: { label: 'Zona gamer', pos: [0.1, 1.55, 0.6], target: [-0.75, 0.95, -1.7] },
   setup: { label: 'Setup de cerca', pos: [-0.3, 1.36, -1.02], target: [-0.72, 1.02, -1.86] },
-  rest: { label: 'Zona de descanso', pos: [1.0, 1.65, -1.05], target: [-1.2, 0.55, 0.95] },
+  rest: { label: 'Zona de descanso', pos: [0.95, 1.55, -0.75], target: [-1.05, 0.62, 1.05] },
+  bed: { label: 'Cama', pos: [0.25, 1.15, 0.15], target: [-1.1, 0.6, 1.5] },
   placard: { label: 'Placard', pos: [-0.85, 1.55, 0.85], target: [1.45, 1.1, -0.95] },
 }
 

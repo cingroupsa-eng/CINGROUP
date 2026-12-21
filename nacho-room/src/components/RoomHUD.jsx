@@ -1,47 +1,64 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { VIEWS } from '../data/room'
 import { scene } from '../lib/store'
+import { MODES } from '../three/lit'
 import { goTo } from './TopBar'
 
-const ZONES = ['gamer', 'setup', 'rest', 'placard', 'general']
-const MODES = [
-  ['rgb', 'RGB'],
-  ['blue', 'Azul'],
-  ['calm', 'Noche'],
+const ZONES = [
+  ['gamer', 'Zona gamer'],
+  ['setup', 'Setup'],
+  ['rest', 'Descanso'],
+  ['placard', 'Placard'],
+  ['general', 'Vista general'],
 ]
 
 const NOTES = {
-  inside: 'Arrastrá para mirar alrededor, usá la rueda o pellizcá para acercarte. Tocá los puntos para ver cada mueble.',
-  gamer: 'Escritorio negro de esquina contra la pared azul navy, con paneles de listones y LED azul detrás.',
-  setup: 'Monitor de 27" en brazo articulado, teclado y mouse RGB, auriculares en su soporte y PC con fans ARGB.',
-  rest: 'La cama cambia de lugar: contra la pared izquierda, con ropa de cama azul y negra y luz suave.',
-  placard: 'El placard queda exactamente donde está. Se integra con puertas grafito y una línea de luz azul.',
-  general: 'Vista de maqueta: toda la habitación desde arriba. Girá para ver cómo se reparte el espacio.',
+  inside: 'Tocá cualquier mueble para ver su ficha.',
+  gamer: 'Escritorio en L negro y avellana contra la pared navy, con listones negros y luz indirecta.',
+  setup: 'Tu teclado, tu mouse y tu soporte de auriculares, con monitor de 27" en brazo y desk mat.',
+  rest: 'La cama, reubicada: cabecera tapizada en terciopelo navy, mesita flotante y luz cálida.',
+  placard: 'El placard queda exactamente donde está: solo se integra con puertas grafito y luz.',
+  general: 'Vista de maqueta: girá para ver cómo se reparte el espacio.',
 }
 
-export default function RoomHUD({ view, onFocus }) {
+export default function RoomHUD({ view, onFocus, hotspots, onToggleHotspots }) {
   const [mode, setMode] = useState(scene.rgbMode)
+  const [hint, setHint] = useState(true)
+  useEffect(() => {
+    const t = setTimeout(() => setHint(false), 5200)
+    return () => clearTimeout(t)
+  }, [])
   const pick = (m) => {
     scene.rgbMode = m
     setMode(m)
   }
   return (
     <div className="hud">
-      <p className="hud-note" aria-live="polite">{NOTES[view]}</p>
+      <p className={`hud-hint ${hint ? 'show' : ''}`} aria-hidden={!hint}>
+        Arrastrá para girar · pellizcá para acercar · tocá un mueble
+      </p>
+      <p className="hud-note" aria-live="polite">{NOTES[view] ?? NOTES.inside}</p>
       <div className="hud-row">
-        <div className="seg" role="group" aria-label="Explorar zonas">
-          {ZONES.map((k) => (
-            <button key={k} className={view === k ? 'on' : ''} onClick={() => onFocus(k)}>{VIEWS[k].label}</button>
+        <div className="seg seg-zones" role="group" aria-label="Explorar zonas">
+          {ZONES.map(([k, l]) => (
+            <button key={k} className={view === k ? 'on' : ''} onClick={() => onFocus(k)} title={VIEWS[k].label}>{l}</button>
           ))}
         </div>
-        <div className="seg seg-light" role="group" aria-label="Modo de iluminación">
-          {MODES.map(([k, l]) => (
-            <button key={k} className={mode === k ? 'on' : ''} onClick={() => pick(k)}>
-              <i className={`dot dot-${k}`} aria-hidden />{l}
-            </button>
-          ))}
+        <div className="hud-tools">
+          <div className="seg seg-light" role="group" aria-label="Iluminación">
+            {Object.entries(MODES).map(([k, m]) => (
+              <button key={k} className={mode === k ? 'on' : ''} onClick={() => pick(k)}>
+                <i className={`dot dot-${k}`} aria-hidden />{m.label}
+              </button>
+            ))}
+          </div>
+          <button className={`icon-btn pts ${hotspots ? 'on' : ''}`} onClick={onToggleHotspots} aria-pressed={hotspots} title={hotspots ? 'Ocultar puntos' : 'Mostrar puntos'} aria-label={hotspots ? 'Ocultar puntos interactivos' : 'Mostrar puntos interactivos'}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8" strokeOpacity=".5" />
+            </svg>
+          </button>
         </div>
-        <button className="cta-ghost" onClick={() => goTo('#deseos')}>Ver mi lista de deseos</button>
+        <button className="cta-ghost hud-cta" onClick={() => goTo('#deseos')}>Ver mi lista de deseos</button>
       </div>
     </div>
   )
