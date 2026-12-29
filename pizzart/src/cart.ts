@@ -64,18 +64,40 @@ export function sanitize(raw: unknown): Line[] {
   });
 }
 
-export function buildMessage(lines: Line[], zone: Zone, name: string, notes: string): string {
+export type Mode = "retiro" | "delivery";
+export const MODES: Record<Mode, string> = { retiro: "Retiro en el local", delivery: "Delivery" };
+export interface Order { mode: Mode | ""; zone: Zone | ""; name: string; address: string; ref: string; notes: string }
+export type Field = "mode" | "zone" | "name" | "address" | "ref";
+export const emptyOrder = (): Order => ({ mode: "", zone: "", name: "", address: "", ref: "", notes: "" });
+
+/** Campos que faltan, en el orden en que aparecen. Dirección y referencia solo se piden en delivery. */
+export function missing(o: Order): Field[] {
+  const need: Field[] = o.mode === "delivery" ? ["mode", "zone", "name", "address", "ref"] : ["mode", "zone", "name"];
+  return need.filter((k) => !o[k].trim());
+}
+export const titleOf = (p: Product) => (p.section === "pizzas" ? "Pizza " + p.name : p.name);
+
+/** Texto para WhatsApp. Los asteriscos son negrita de WhatsApp. Nunca afirma que el pedido esté confirmado. */
+export function buildMessage(lines: Line[], o: Order): string {
+  const one = (t: string) => t.trim().replace(/\s+/g, " ");
   const items = lines.map((l) => {
-    const p = byId.get(l.id)!;
-    const title = p.section === "pizzas" && p.name !== "PIZZART" ? "Pizza " + p.name : p.name === "PIZZART" ? "Pizza PIZZART" : p.name;
-    return [`• ${l.qty} × ${title}`, ...describe(p, l.sel).map((d) => `   – ${d}`)].join("\n");
+    const p = byId.get(l.id)!, u = unitPrice(p, l.sel);
+    return [`• ${l.qty} × ${titleOf(p)}: ${gs(u * l.qty)}${l.qty > 1 ? ` (${gs(u)} c/u)` : ""}`, ...describe(p, l.sel).map((d) => `   – ${d}`)].join("\n");
   });
+  const delivery = o.mode === "delivery";
+  const data = [
+    `*Modalidad:* ${o.mode ? MODES[o.mode] : "…"}`,
+    `*Zona:* ${o.zone ? ZONES[o.zone].label : "…"}`,
+    `*Nombre:* ${one(o.name) || "…"}`,
+    ...(delivery ? [`*Dirección:* ${one(o.address) || "…"}`, `*Referencia:* ${one(o.ref) || "…"}`] : []),
+  ];
   return [
     "Hola PIZZART, quisiera consultar este pedido:",
-    items.join("\n"),
-    `Total de referencia (carta enero 2025): ${gs(total(lines))}`,
-    [`Zona: ${zone}.`, `Nombre: ${name.trim()}.`, notes.trim() && `Indicaciones: ${notes.trim()}`].filter(Boolean).join("\n"),
-    "¿Podrían confirmar disponibilidad, importe final y entrega?",
+    data.join("\n"),
+    "*Pedido*\n" + items.join("\n"),
+    `*Total estimado:* ${gs(total(lines))}\n(Precios de la carta de enero 2025${delivery ? ", sin el envío" : ""})`,
+    ...(o.notes.trim() ? [`*Observaciones:* ${o.notes.trim()}`] : []),
+    delivery ? "¿Podrían confirmar disponibilidad, importe final, cobertura, costo y tiempo de entrega?" : "¿Podrían confirmar disponibilidad, importe final, dónde y a qué hora paso a retirar?",
   ].join("\n\n");
 }
 export const waLink = (zone: Zone, text?: string) =>

@@ -52,6 +52,7 @@ Una pizza con `tops` muestra la ilustración; para usar foto, quitá `tops`.
 | tasada | 1504544750208-dc0358e63f7f |
 | tbarbacoa | 1613514785940-daed07799d9b |
 | tbig | 1599974579688-8dbdd335c77f |
+| hero, hero-m | 1579751626657-72bc17010498 |
 | tcarne | 1552332386-f8dd00dc2f85 |
 | tilapia | 1467003909585-2f8a72700288 |
 | tower | 1553979459-d2229ba7433b |
