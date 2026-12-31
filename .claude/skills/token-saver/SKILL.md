@@ -22,6 +22,10 @@ description: Trabajar gastando poco contexto en este repo. Usar al empezar o ret
 - Interacción, estilos o textos: `npm run build` y `npm run qa` (menos de un minuto; imprime solo fallas).
 - No vuelvas a correr lo que ya pasó si no cambió nada que lo afecte.
 
+**Video (`pizzart/video/`)**
+- No regeneres lo que ya funciona: volvé a filmar solo el clip afectado y a revelar solo el rango (`render.mjs h <carpeta> 600-839`).
+- Probá con cuadros sueltos (`"3.4,22.9,45.5"`) y mirá una sola hoja de contactos antes de revelar todo.
+
 **Al cerrar**
-- Actualizá el resumen si cambió la arquitectura, una decisión o un dato pendiente. Una línea alcanza.
+- Actualizá el resumen y `DECISIONS.md` si cambió la arquitectura, una decisión o un dato pendiente. Una línea alcanza.
 - Respondé con resultado, pruebas y pendientes, sin narrar el proceso.

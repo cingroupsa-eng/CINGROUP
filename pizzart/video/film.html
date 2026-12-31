@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>PIZZART — A new way to order</title>
+<style>
+@font-face { font-family: Disp; src: url(/font/disp.woff2); font-weight: 100 900; } @font-face { font-family: Body; src: url(/font/body.woff2); font-weight: 400 700; }
+:root { --carbon: #171717; --gold: #f5b82e; --cream: #f4ebdd; --basil: #52745b; }
+* { box-sizing: border-box; margin: 0; } html, body { background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0c0b0a; perspective: 2100px; color: var(--cream); font-family: Disp; } .v #stage { width: 1080px; height: 1920px; perspective: 2600px; }
+#stage > * { position: absolute; inset: 0; } canvas { width: 100%; height: 100%; }
+.wash { background: radial-gradient(ellipse 60% 70% at 50% 50%, #94641f, #3a2a1a 45%, transparent 76%); }
+.scene { transform-style: preserve-3d; visibility: hidden; }
+.o { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; } /* objeto con origen en el centro */
+/* Pantallas: canto real hecho con capas */
+.dev { position: absolute; transform-style: preserve-3d; } .dev > i { position: absolute; inset: 0; background: #2b2826; } .dev > i:nth-child(1) { background: #0f0e0e; }
+.dev > i.rim { background: linear-gradient(115deg, #8d8378, #3d3835 22%, #242120 60%, #6e655b); }
+.face { position: absolute; overflow: hidden; background: #171717; backface-visibility: hidden; } .face img { position: absolute; left: 0; width: 100%; display: block; }
+.desk { width: 1468px; height: 838px; margin: -419px 0 0 -734px; } .desk > i, .desk > .bez { border-radius: 30px; } .bez { position: absolute; inset: 0; background: linear-gradient(#0a0909, #0a0909) padding-box, linear-gradient(120deg, #d9c7ae, #57504a 20%, #35312e 55%, #a08f7c) border-box; border: 2.5px solid transparent; } .desk .face { inset: 14px; border-radius: 17px; }
+.phone { width: 418px; height: 920px; margin: -460px 0 0 -209px; } .phone > i { border-radius: 66px; } .phone .bez { border-radius: 64px; } .phone .face { inset: 14px; border-radius: 52px; } .phone .face img { top: 48px; } .isl { position: absolute; z-index: 3; left: 50%; top: 12px; width: 104px; height: 29px; margin-left: -52px; border-radius: 16px; background: #000; }
+.sheen { position: absolute; z-index: 4; inset: -30%; background: linear-gradient(105deg, transparent 40%, #fff2 48%, #ffffff0d 54%, transparent 60%); }
+.cur { position: absolute; z-index: 5; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #ffffffd9; border: 3px solid #17171733; box-shadow: 0 4px 16px #0009; } .desk .cur { width: 34px; height: 34px; margin: -17px 0 0 -17px; } .rip { position: absolute; z-index: 5; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 5px solid var(--gold); }
+.refl { position: absolute; transform-origin: 50% 100%; opacity: .16; -webkit-mask: linear-gradient(transparent 55%, #000); filter: blur(5px); overflow: hidden; }
+.shadow { position: absolute; width: 1500px; height: 200px; margin: -100px 0 0 -750px; background: radial-gradient(closest-side, #000d, transparent); }
+/* Tipografía */
+.t { position: absolute; font-weight: 900; text-transform: uppercase; line-height: .9; letter-spacing: -.004em; font-size: 176px; white-space: nowrap; text-shadow: 0 6px 40px #0008; } .t b { color: var(--gold); font-weight: 900; } .t.c { left: 0; right: 0; text-align: center; }
+.l { display: block; overflow: hidden; padding: .16em .06em .08em; margin: -.16em -.06em -.08em; } .l > span { display: inline-block; transform-origin: 0 50%; }
+.sub { font: 600 40px/1.25 Body; letter-spacing: 0; text-transform: none; }
+.v .t { font-size: 168px; }
+.piz { position: absolute; width: 1080px; height: 1080px; margin: -540px 0 0 -540px; } .piz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .halo { position: absolute; width: 2000px; height: 2000px; margin: -1000px 0 0 -1000px; border-radius: 50%; background: radial-gradient(closest-side, #ffdc8a 50%, #f5b82ecc 54%, #d9801f55 64%, #6b3a0f22 80%, transparent); }
+.logo { position: absolute; color: var(--gold); } .logo svg { display: block; width: 100%; }
+.cg { font: 700 210px/1 Body; letter-spacing: -.055em; text-transform: none; } .cg .l { display: inline-block; padding-inline: .05em; margin-inline: -.05em; } .v .cg { font-size: 176px; }
+.cut { position: absolute; }
+.panel { position: absolute; overflow: hidden; border-radius: 26px; box-shadow: 0 50px 120px #000b, 0 0 0 2px #f4ebdd2b; } .panel img { width: 100%; height: 100%; display: block; }
+.msg { position: absolute; border-radius: 12px 46px 46px 46px; overflow: hidden; box-shadow: 0 60px 140px #000c; } .msg img { display: block; width: 100%; }
+.v .vig { opacity: .5; } .vig { background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 55%, #000a 130%); pointer-events: none; } #black { background: #000; } #flash { background: radial-gradient(circle, #ffe6a8, #f5b82e 40%, #a3560f); mix-blend-mode: screen; opacity: 0; }
+</style>
+<div id="stage"></div><script src="/gsap/gsap.min.js"></script><script type="module" src="/film.js"></script></html>
