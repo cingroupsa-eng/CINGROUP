@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+voices/modelos/
+renders/cuadros/
+audio/mezcla.wav
+audio/stem_efectos.wav
+audio/stem_musica.wav
+audio/stem_voces.wav
+.env

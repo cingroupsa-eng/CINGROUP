@@ -1,0 +1,12 @@
+bpy==5.3.1
+numpy
+scipy
+soundfile
+pillow
+opencv-python-headless
+piper-tts
+onnxruntime
+pyworld
+setuptools<81
+requests
+sherpa-onnx
