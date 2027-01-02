@@ -6,7 +6,7 @@ Cortometraje animado 3D de comedia absurda para TikTok. Video final: `renders/mo
 python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 bash scripts/descargar_voces.sh            # modelos TTS a voices/modelos
 .venv/bin/python scripts/voces.py          # doblaje + visemas
-.venv/bin/python scripts/render.py renders/cuadros todo
+.venv/bin/python scripts/render.py renders/cuadros todo --res 540x960 --spp 2
 .venv/bin/python scripts/audio.py          # musica, efectos y mezcla
 .venv/bin/python scripts/montaje.py renders/cuadros renders/video.mp4
 ffmpeg -i renders/video.mp4 -i audio/mezcla.wav -c:v copy -c:a aac -b:a 256k -shortest renders/monalisa67_final.mp4

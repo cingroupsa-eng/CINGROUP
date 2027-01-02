@@ -288,6 +288,7 @@ def _(c):
     t=c.t-.7;k=back(t/.35,2.5) if t>0 else 0;c.o('n67',(0,0,2.5+.08*sin(t*12.566)),(0,.06*sin(t*6.28),math.radians(14*sin(t*3.14))),max(.001,k*(1+.05*abs(sin(t*6.28)))));c.ps['conf']=t;c.shot((0,0,2.5),4.3,el=-2,az=6*sin(t*1.5),f=42)
 PLANOS=[p for p in PLANOS if p.f is not None];T0=0
 for p in PLANOS:p.t0=T0;p.f0=round(T0*30);T0+=p.dur
+for p in PLANOS:p.step=999 if p.set=='vacio' else 2   # render rapido: 15 poses por segundo + interpolacion
 TOTAL=T0
 if __name__=='__main__':
     for p in PLANOS:print(p.id,round(p.t0,2),round(p.dur,2),p.step)

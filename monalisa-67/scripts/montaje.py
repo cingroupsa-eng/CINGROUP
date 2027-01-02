@@ -176,6 +176,6 @@ if __name__=='__main__':
             n=int(float(s)*30);Image.fromarray(marco(n,localiza(n),n/30)).save(f'{sys.argv[k+1]}/t{float(s):07.2f}.jpg',quality=90)
         sys.exit()
     a,b=(float(x) for x in sys.argv[3:5]) if len(sys.argv)>4 else (0,TOTAL);n0,n1=round(a*30),round(b*30)
-    c=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-an','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',sys.argv[2]],stdin=subprocess.PIPE)
+    c=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-an','-c:v','libx264','-preset','medium','-crf','20','-maxrate','5M','-bufsize','10M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',sys.argv[2]],stdin=subprocess.PIPE)
     for n in range(n0,n1):c.stdin.write(marco(n,localiza(n),n/30).tobytes())
     c.stdin.close();sys.exit(c.wait())
