@@ -106,7 +106,7 @@ def balon():
         v=np.array(v)/np.linalg.norm(v);o=ell(tuple(v*.212),(.085,.085,.035),mat('#15151a',.35),e);o.rotation_mode='QUATERNION';o.rotation_quaternion=Vector(v).to_track_quat('Z','Y')
     return e
 def negro():
-    E.mundo('#07060c','#0c0814',.6);E.luces((0,0,2.5),900,150,1500,'#fff0c0','#8090ff','#ff80c0');e=empty(None,(0,0,2.5));text('67',3.0,mat('#ffbe2e',.16,1),e,ext=.35,font=ROOT+'/assets/fonts/luckiest-guy.ttf');return dict(n67=e)
+    E.mundo('#07060c','#0c0814',.6);E.luces((0,0,2.5),1900,900,2200,'#fff0c0','#8090ff','#ff80c0');e=empty(None,(0,0,2.5));text('67',3.0,mat('#ffb81e',.28,.6,.55),e,ext=.35,font=ROOT+'/assets/fonts/luckiest-guy.ttf');return dict(n67=e)
 def vacio():E.mundo('#1a0d2e','#4a1f5a',.5);E.luces((0,0,2.5));plane((0,2,0),30,30,mat('#1c1228',.3));return {}
 def fantasma():
     e=empty();m=mat('#eef6ff',.5,emis=.5);lathe([(0,.32,.3),(.12,.36,.34),(.7,.33,.31),(1.0,.22,.21),(1.12,.01,.01)],m,e,32,fold=.12,nf=6);[ell((s*.12,-.3,.72),(.05,.03,.075),mat('#10131a',.4),e) for s in(-1,1)];ell((0,-.325,.55),(.05,.03,.06),mat('#10131a',.4),e);torus(.24,.03,mat('#ffd84a',emis=2.5),e,(0,0,1.32));[ell((s*.38,0,.55),(.16,.07,.08),m,e,(0,D(-s*35),0)) for s in(-1,1)];return e

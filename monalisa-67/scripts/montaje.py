@@ -50,9 +50,9 @@ def subt(f,T,y=1420):
             up=ch!='narrador';sz=84 if up else 74;P=[]
             for s,(u,v) in zip(g,w):
                 on=u<=T<v;k=CLAVE.search(s);c=('#ffe14a' if not up else '#ffffff') if on else COL[ch];c='#ff4f5e' if k and T>=u else c;P.append((txt(s.upper(),sz,c),on,u))
-            tw=sum(x.shape[1]-34 for x,_,_ in P)+34;sc=min(1,960/tw);x=W/2-tw*sc/2;q=.75+.25*back((T-a)/.12)
+            tw=sum(x.shape[1]-20 for x,_,_ in P)+20;sc=min(1,960/tw);x=W/2-tw*sc/2;q=.75+.25*back((T-a)/.12)
             for im,on,u in P:
-                ww=(im.shape[1]-34)*sc;pop=1+.16*max(0,1-abs(T-u-.06)/.09) if on else 1;pon(f,im,x+ww/2+17*sc,y,sc*q*pop);x+=ww
+                ww=(im.shape[1]-20)*sc;pop=1+.16*max(0,1-abs(T-u-.06)/.09) if on else 1;pon(f,im,x+ww/2+10*sc,y,sc*q*pop);x+=ww
             return
 # ---- lectura 3D + interpolacion ----
 DIR=sys.argv[1];_f={};dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)

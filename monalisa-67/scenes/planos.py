@@ -281,7 +281,7 @@ def _(c):
 @S('714','carcel','2.1','krampus cr7 maduro flan monalisa policia',mus='nada',fx=[('zoom',.2,2.1,1,1.12)],sfx=[('grillos',.1,.9),('gelatina',1.2,.5)],props='')
 def _(c):
     t=c.t;k=1 if t>1.1 else 0
-    for n,x,y,s in(('maduro',1.45,1.0,1),('cr7',-1.45,1.0,1),('krampus',.45,.6,1),('policia',-.5,.5,1),('monalisa',-1.35,-.6,.95),('flan',1.05,-.7,.9)):c.set(n,SERIO,b67(.12,4) if n in('krampus','cr7','maduro','flan') else CRUZ if n=='monalisa' else {},dict(x=x,y=y,s=s,bry=0,hry=0,ld=.95,bh=.4*k,lh=0,ms=-.1,sway=6*sin(t*11)*(n=='flan')),e=.1)
+    for n,x,y,s in(('maduro',1.45,1.0,1),('cr7',-1.6,.5,1),('krampus',.5,.7,1),('policia',-.5,.9,1),('monalisa',-.6,-.9,.85),('flan',1.05,-.7,.9)):c.set(n,SERIO,b67(.12,4) if n in('krampus','cr7','maduro','flan') else CRUZ if n=='monalisa' else {},dict(x=x,y=y,s=s,bry=0,hry=0,ld=.95,bh=.4*k,lh=0,ms=-.1,sway=6*sin(t*11)*(n=='flan')),e=.1)
     c.shot((0,0,2.2),4.5,el=3,f=42)
 @S('715','negro','4.3','',mus='final',fx=[('negro',0,.7),('flash',.7,.5),('shake',.7,2.0,30),('texto',3.0,4.3,'FIN DEL MULTIVERSO'),('fundido',3.95,4.3)],sfx=[('explosion',.7,1),('boom',.7,1),('ladrido',3.3,.8)],props='confeti',step=1)
 def _(c):
